@@ -59,7 +59,7 @@ const Rules = (() => {
       title: 'Ahoy, pirates!',
       text: 'Everyone gets their own sheet. Every sheet is different.',
       draw() {
-        el('', '', 0, 200, { width: W + 'px', height: '90px', background: 'linear-gradient(#1f6fb2,#0e3b63)' });
+        el('', '', -1500, 200, { width: (W + 3000) + 'px', height: '90px', background: 'linear-gradient(#1f6fb2,#0e3b63)' });
         const ship = icon('rob', 0, 112, 120);
         loop(ship, [{ transform: 'translateX(-140px) rotate(-3deg)' }, { transform: 'translateX(250px) rotate(3deg)', offset: .5 }, { transform: 'translateX(640px) rotate(-3deg)' }], 7000, { easing: 'linear' });
         // three different sheets
@@ -232,7 +232,9 @@ const Rules = (() => {
 
   function fit() {
     if (!scene) return;
-    const k = stage.clientWidth / W;
+    // Fit the width, but never let the scene take more than ~40% of the screen height
+    const k = Math.min(stage.clientWidth / W, (innerHeight * .4) / H);
+    scene.style.left = Math.max(0, (stage.clientWidth - W * k) / 2) + 'px';
     scene.style.transform = `scale(${k})`;
     stage.style.height = Math.round(H * k) + 'px';
   }
