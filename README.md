@@ -11,6 +11,7 @@ Each player has their own randomly filled 7×7 sheet. The host calls squares on 
 - **Random square**: picks an uncalled square for you.
 - **Bonus items**: tap any item to play its full-screen animation (Rob, Kill, Gift, Ultimate Kill (a kill that a Shield or Mirror can't stop), Swap, Choose, Bomb, Double, Bank, Shield, Mirror).
 - **High scores**: when all 49 squares are called, enter names and scores. The top 10 are saved in the browser (localStorage).
+- **Print sheets** (`sheets.html`, opens in a new tab): make 1–100 unique A4 player sheets. Each has one of every bonus plus 25 × 200, 10 × 1000, 2 × 3000 and 1 × 5000. There's an optional black & white mode.
 - The game in progress is saved too, so refreshing the page won't lose it.
 
 ## Files
@@ -22,5 +23,6 @@ Each player has their own randomly filled 7×7 sheet. The host calls squares on 
 - `JS/rules.js`: animated rules walkthrough
 - `JS/scores.js`: high-score table
 - `JS/game.js`: grid, calling and unchecking squares, start-up
+- `sheets.html`, `CSS/sheets.css`, `JS/sheets.js`: printable sheet generator
 
 No build step. It's plain HTML, CSS and JavaScript.

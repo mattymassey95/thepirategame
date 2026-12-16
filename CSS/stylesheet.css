@@ -84,6 +84,7 @@ button { font: inherit; }
 /* ============ Buttons ============ */
 .btn {
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -580,9 +581,11 @@ button { font: inherit; }
   .title { font-size: clamp(1.25rem, 6.5vw, 2.2rem); white-space: nowrap; min-width: 0; }
   .topbar { gap: 8px; }
 }
-@media (max-width: 380px) {
-  .actions { gap: 4px; }
-  .actions .btn { width: 36px; height: 36px; font-size: 1rem; }
+/* Phones: title on its own line, buttons in a row underneath */
+@media (max-width: 440px) {
+  .topbar { flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .title { font-size: 1.9rem; }
+  .actions { width: 100%; justify-content: center; gap: 10px; }
 }
 
 /* Portrait phones and tablets: board on top, panel underneath, page scrolls */

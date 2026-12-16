@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Pirate Game – Print sheets</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/sheets.css">
+</head>
+<body>
+  <header class="controls">
+    <div class="controls-inner">
+      <h1>Print sheets</h1>
+      <form id="gen-form" class="gen-form" autocomplete="off">
+        <label for="qty">How many sheets?</label>
+        <div class="qty">
+          <button type="button" class="step" id="qty-down" aria-label="One fewer">−</button>
+          <input id="qty" type="number" min="1" max="100" step="1" value="30" inputmode="numeric" required>
+          <button type="button" class="step" id="qty-up" aria-label="One more">+</button>
+        </div>
+        <input id="qty-range" type="range" min="1" max="100" value="30" aria-label="How many sheets (slider)">
+        <label class="check"><input type="checkbox" id="bw"> Black &amp; white</label>
+        <div class="buttons">
+          <button type="submit" class="btn">🎲 Make new sheets</button>
+          <button type="button" class="btn btn-gold" id="print">🖨️ Print</button>
+        </div>
+      </form>
+      <p class="summary" id="summary"></p>
+      <p class="hint">Printed on A4, one sheet per page. Every sheet has one of each bonus, plus 25 × 200, 10 × 1000, 2 × 3000 and 1 × 5000. No two sheets are the same.</p>
+    </div>
+  </header>
+
+  <main class="pages" id="pages" aria-live="polite"></main>
+
+  <!-- Bonus pictures, defined once and reused on every sheet -->
+  <svg id="icon-defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+  <script src="JS/items.js"></script>
+  <script src="JS/sheets.js"></script>
+</body>
+</html>
