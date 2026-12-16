@@ -1,74 +1,131 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Pirate Game</title>
-  <link rel="stylesheet" type="text/css" href="CSS/resetstyle.css">
-	<link rel="stylesheet" type="text/css" href="CSS/stylesheet.css">
-  <script type="text/javascript" src="./JS/script.js"></script>
-  <script type="text/javascript" src="./JS/math.js"></script>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/stylesheet.css">
 </head>
 <body>
-  <div class="main-container">
-    <h1 class="flex-top"><u>The Pirate Game</u></h1>
-    <div class="table-wrapper flex-middle" id="table-wrapper">
-      <table id="game-grid">
-        <tr>
-          <th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th>
-        </tr>
-        <tr>
-          <th>1</th><td class="cell" id="A1"></td><td class="cell" id="B1"></td>
-          <td class="cell" id="C1"></td><td class="cell" id="D1"></td><td class="cell" id="E1">
-          </td><td class="cell" id="F1"></td><td class="cell" id="G1"></td>
-        </tr>
-        <tr>
-          <th>2</th><td class="cell" id="A2"></td><td class="cell" id="B2"></td>
-          <td class="cell" id="C2"></td><td class="cell" id="D2"></td><td class="cell" id="E2">
-          </td><td class="cell" id="F2"></td><td class="cell" id="G2"></td>
-        </tr>
-        <tr>
-          <th>3</th><td class="cell" id="A3"></td><td class="cell" id="B3"></td>
-          <td class="cell" id="C3"></td><td class="cell" id="D3"></td><td class="cell" id="E3">
-          </td><td class="cell" id="F3"></td><td class="cell" id="G3"></td>
-        </tr>
-        <tr>
-          <th>4</th><td class="cell" id="A4"></td><td class="cell" id="B4"></td>
-          <td class="cell" id="C4"></td><td class="cell" id="D4"></td><td class="cell" id="E4">
-          </td><td class="cell" id="F4"></td><td class="cell" id="G4"></td>
-        </tr>
-        <tr>
-          <th>5</th><td class="cell" id="A5"></td><td class="cell" id="B5"></td>
-          <td class="cell" id="C5"></td><td class="cell" id="D5"></td><td class="cell" id="E5">
-          </td><td class="cell" id="F5"></td><td class="cell" id="G5"></td>
-        </tr>
-        <tr>
-          <th>6</th><td class="cell" id="A6"></td><td class="cell" id="B6"></td>
-          <td class="cell" id="C6"></td><td class="cell" id="D6"></td><td class="cell" id="E6">
-          </td><td class="cell" id="F6"></td><td class="cell" id="G6"></td>
-        </tr>
-        <tr>
-          <th>7</th><td class="cell" id="A7"></td><td class="cell" id="B7"></td>
-          <td class="cell" id="C7"></td><td class="cell" id="D7"></td><td class="cell" id="E7">
-          </td><td class="cell" id="F7"></td><td class="cell" id="G7"></td>
-        </tr>
-      </table>
-    </div>
-    <div class="flex-bottom">
-      <div>
-        <button id="reload">Reset</button>
-      </div>
-      <audio controls autoplay loop>
-        <source src="./media/theme-song.mp3" type="audio/mp3">
-        Your browser does not support the audio element.
-      </audio>
+  <div class="app">
+    <header class="topbar">
+      <h1 class="title">The Pirate Game</h1>
+      <nav class="actions" aria-label="Game controls">
+        <button class="btn" id="btn-rules" type="button" title="How to play">
+          <span aria-hidden="true">📜</span><span class="btn-label">Rules</span>
+        </button>
+        <button class="btn" id="btn-scores" type="button" title="High scores">
+          <span aria-hidden="true">🏆</span><span class="btn-label">High scores</span>
+        </button>
+        <button class="btn" id="btn-music" type="button" title="Play the theme song" aria-pressed="false">
+          <span aria-hidden="true" id="music-icon">🔇</span><span class="btn-label">Music</span>
+        </button>
+        <button class="btn btn-danger" id="btn-new" type="button" title="Start a new game">
+          <span aria-hidden="true">⚓</span><span class="btn-label">New game</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="board-area" aria-label="Game grid">
+        <div class="board" id="board" role="grid" aria-label="Pirate grid, columns A to G, rows 1 to 7"></div>
+      </section>
+
+      <aside class="panel">
+        <div class="called-card">
+          <p class="called-label">Last square</p>
+          <p class="called-value" id="last-called" aria-live="polite">—</p>
+          <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+          <p class="called-count"><span id="called-count">0</span> / 49 called</p>
+          <button class="btn btn-gold" id="btn-random" type="button">🎲 Pick a random square</button>
+        </div>
+
+        <div class="items-card">
+          <p class="items-hint">Tap a bonus to play it</p>
+          <div class="item-group" data-group="attack"><h2>Shout it out <span class="hand-mini" aria-hidden="true"></span></h2><div class="item-grid"></div></div>
+          <div class="item-group" data-group="self"><h2>Just you</h2><div class="item-grid"></div></div>
+          <div class="item-group" data-group="defence"><h2>Defence</h2><div class="item-grid"></div></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Copyright &copy; 2022 &ndash; <span id="year">2026</span>, M. Massey.</p>
+    </footer>
+  </div>
+
+  <!-- Popover for an already-called square -->
+  <div class="cell-pop" id="cell-pop" role="dialog" aria-label="Square already called" hidden>
+    <p><strong id="cell-pop-name">C4</strong> is already called.</p>
+    <div class="cell-pop-actions">
+      <button class="btn btn-small btn-danger" id="cell-pop-uncheck" type="button">Uncheck</button>
+      <button class="btn btn-small" id="cell-pop-keep" type="button">Keep</button>
     </div>
   </div>
+
+  <!-- Big "just called" banner -->
+  <div class="call-banner" id="call-banner" aria-hidden="true"></div>
+
+  <!-- Rules -->
+  <dialog class="modal rules" id="rules-dialog" aria-labelledby="rules-title">
+    <button class="close" type="button" data-close aria-label="Close rules">✕</button>
+    <div class="rules-stage" id="rules-stage"></div>
+    <h2 class="rules-title" id="rules-title"></h2>
+    <p class="rules-text" id="rules-text"></p>
+    <div class="rules-nav">
+      <button class="btn" id="rules-back" type="button">◀ Back</button>
+      <div class="dots" id="rules-dots" aria-hidden="true"></div>
+      <button class="btn btn-gold" id="rules-next" type="button">Next ▶</button>
+    </div>
+  </dialog>
+
+  <!-- High scores -->
+  <dialog class="modal scores" id="scores-dialog" aria-labelledby="scores-title">
+    <button class="close" type="button" data-close aria-label="Close high scores">✕</button>
+    <div class="scores-head">
+      <div class="trophy" aria-hidden="true" id="scores-trophy"></div>
+      <h2 id="scores-title">High Scores</h2>
+      <p class="scores-sub" id="scores-sub"></p>
+    </div>
+    <form class="score-form" id="score-form" autocomplete="off">
+      <label>Name <input id="score-name" name="name" maxlength="20" required placeholder="Captain…"></label>
+      <label>Score <input id="score-value" name="score" type="number" inputmode="numeric" step="1" required placeholder="0"></label>
+      <button class="btn btn-gold" type="submit">Save</button>
+    </form>
+    <ol class="score-list" id="score-list"></ol>
+    <p class="score-empty" id="score-empty">No scores saved yet.</p>
+    <div class="scores-foot">
+      <button class="btn btn-small" id="scores-add" type="button">+ Add a score</button>
+      <button class="btn btn-small btn-ghost" id="scores-clear" type="button">Clear all scores</button>
+    </div>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog class="modal confirm" id="confirm-dialog" aria-labelledby="confirm-text">
+    <p id="confirm-text"></p>
+    <div class="confirm-actions">
+      <button class="btn" type="button" id="confirm-no">Cancel</button>
+      <button class="btn btn-danger" type="button" id="confirm-yes">Yes</button>
+    </div>
+  </dialog>
+
+  <!-- Full-screen bonus effects -->
+  <div class="fx" id="fx" hidden>
+    <div class="fx-stage" id="fx-stage"></div>
+    <div class="fx-caption"><span id="fx-title"></span><small id="fx-desc"></small></div>
+    <p class="fx-skip">Tap to close</p>
+  </div>
+
+  <audio id="theme" src="media/theme-song.mp3" loop preload="none"></audio>
+
+  <script src="JS/items.js"></script>
+  <script src="JS/effects.js"></script>
+  <script src="JS/rules.js"></script>
+  <script src="JS/scores.js"></script>
+  <script src="JS/game.js"></script>
 </body>
-<footer id="mainFooter">
-  <p class="copyright">Copyright &copy; 2022 -  <script>document.write(new Date().getFullYear())</script>, M. Massey.</p>
-  <!--
-  The original Pirate Game can be found on <a href="https://www.tes.com/teaching-resource/the-pirate-game-end-of-term-activity-6258063">TES</a>.<br>
-  Game sheets can be found on <a href="http://www.mrbartonmaths.com/blog/pirate-game-grid-generator-tes-maths-resource-of-the-week/">Mr. Barton Maths</a>.
-  -->
-</footer>
 </html>
