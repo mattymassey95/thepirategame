@@ -9,7 +9,7 @@ Each player has their own randomly filled 7×7 sheet. The host calls squares on 
 - **Rules walkthrough**: an animated, step-by-step guide opens on the first visit. Reopen it any time with **Rules**.
 - **Game grid**: tap a square to call it. The square just called glows gold and flashes big on screen. Earlier squares get a red X. Tap a called square again to uncheck it.
 - **Random square**: picks an uncalled square for you.
-- **Bonus items**: tap any item to play its full-screen animation (Rob, Kill, Gift, Ultimate Kill, Swap, Choose, Bomb, Double, Bank, Shield, Mirror).
+- **Bonus items**: tap any item to play its full-screen animation (Rob, Kill, Gift, Ultimate Kill (a kill that a Shield or Mirror can't stop), Swap, Choose, Bomb, Double, Bank, Shield, Mirror).
 - **High scores**: when all 49 squares are called, enter names and scores. The top 10 are saved in the browser (localStorage).
 - The game in progress is saved too, so refreshing the page won't lose it.
 

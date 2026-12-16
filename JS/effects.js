@@ -173,31 +173,47 @@ const FX = (() => {
       dark.className = 'fx-flash';
       dark.style.background = '#000';
       stage.appendChild(dark);
-      await animate(dark, [{ opacity: 0 }, { opacity: .85 }], { duration: 500 });
-      const skull = sprite(ICONS.ultimate, { size: 40 });
-      animate(skull, [
-        { transform: t(0, 0, 'scale(.1)'), opacity: 0, filter: 'drop-shadow(0 0 0 #c0392b)' },
-        { transform: t(0, 0, 'scale(1.2)'), opacity: 1, filter: 'drop-shadow(0 0 40px #c0392b)', offset: .7 },
-        { transform: t(0, 0, 'scale(1)'), opacity: 1, filter: 'drop-shadow(0 0 25px #c0392b)' }
-      ], { duration: 900, easing: 'ease-in' });
-      await wait(700);
-      shake(); flash('rgba(192,57,43,.8)', 600);
-      // a crowd of little "players" get knocked to zero
-      const people = [];
-      for (let i = 0; i < 8; i++) {
-        const ang = (i / 8) * Math.PI * 2;
-        const x = Math.cos(ang) * 40, y = Math.sin(ang) * 30;
-        const p = sprite(`<svg viewBox="0 0 100 100"><circle cx="50" cy="30" r="18" fill="#f5d0a9" stroke="#2b1a0c" stroke-width="4"/><path d="M20 95 C20 60 80 60 80 95 Z" fill="#1f6fb2" stroke="#2b1a0c" stroke-width="4"/></svg>`, { size: 9, x, y });
-        people.push(animate(p, [
-          { transform: t(x, y, 'rotate(0)'), opacity: 1 },
-          { transform: t(x * 1.6, y * 1.6 + 20, `rotate(${x > 0 ? 120 : -120}deg)`), opacity: 0 }
-        ], { duration: 1000, delay: 200 + i * 40, easing: 'ease-in' }));
-      }
-      ring(0, 0, '#c0392b', 0, 40); ring(0, 0, '#f0b93a', 200, 40); ring(0, 0, '#c0392b', 400, 40);
-      await Promise.all(people);
+      await animate(dark, [{ opacity: 0 }, { opacity: .8 }], { duration: 400 });
+      // The skull powers up on the left
+      const skull = sprite(ICONS.ultimate, { size: 26, x: -48, y: -4 });
       await animate(skull, [
-        { transform: t(0, 0, 'scale(1)') }, { transform: t(0, 0, 'scale(1.08)') }, { transform: t(0, 0, 'scale(1)') }
-      ], { duration: 600, iterations: 2 });
+        { transform: t(-48, -4, 'scale(.1)'), opacity: 0, filter: 'drop-shadow(0 0 0 #c0392b)' },
+        { transform: t(-48, -4, 'scale(1.2)'), opacity: 1, filter: 'drop-shadow(0 0 40px #c0392b)', offset: .7 },
+        { transform: t(-48, -4, 'scale(1)'), opacity: 1, filter: 'drop-shadow(0 0 25px #c0392b)' }
+      ], { duration: 700, easing: 'ease-in' });
+      // The target hides behind a shield and a mirror...
+      const target = sprite(`<svg viewBox="0 0 100 100"><circle cx="50" cy="30" r="18" fill="#f5d0a9" stroke="#2b1a0c" stroke-width="4"/><path d="M20 95 C20 60 80 60 80 95 Z" fill="#1f6fb2" stroke="#2b1a0c" stroke-width="4"/></svg>`, { size: 16, x: 50, y: 0 });
+      const shield = sprite(ICONS.shield, { size: 20, x: 8, y: 0 });
+      const mirror = sprite(ICONS.mirror, { size: 20, x: 28, y: 0 });
+      animate(target, [{ transform: t(80, 0), opacity: 0 }, { transform: t(50, 0), opacity: 1 }], { duration: 350 });
+      animate(mirror, [{ transform: t(28, -70) }, { transform: t(28, 0) }], { duration: 400, delay: 100, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+      await animate(shield, [{ transform: t(8, -70) }, { transform: t(8, 0) }], { duration: 400, delay: 250, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+      await wait(250);
+      // ...but the blast goes straight through both
+      const blast = sprite(`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#c0392b"/><circle cx="50" cy="50" r="24" fill="#f9e79f"/></svg>`, { size: 9, x: -36, y: -4 });
+      await animate(blast, [{ transform: t(-36, -4) }, { transform: t(6, 0) }], { duration: 300, easing: 'ease-in' });
+      shake(); flash('rgba(192,57,43,.6)', 350); ring(8, 0, '#c0392b', 0, 16);
+      const smash = (el, x, dir) => animate(el, [
+        { transform: t(x, 0, 'rotate(0)'), opacity: 1 },
+        { transform: t(x + dir * 10, 50, `rotate(${dir * 120}deg) scale(.7)`), opacity: 0 }
+      ], { duration: 800, easing: 'ease-in' });
+      smash(shield, 8, -1);
+      await animate(blast, [{ transform: t(6, 0) }, { transform: t(26, 0) }], { duration: 180, easing: 'linear' });
+      shake(); flash('rgba(191,227,245,.7)', 350); ring(28, 0, '#bfe3f5', 0, 16);
+      smash(mirror, 28, 1);
+      await animate(blast, [{ transform: t(26, 0) }, { transform: t(48, 0, 'scale(1.5)'), opacity: 0 }], { duration: 200, easing: 'linear' });
+      shake(); flash('rgba(192,57,43,.8)', 500);
+      ring(50, 0, '#c0392b', 0, 24); ring(50, 0, '#f0b93a', 150, 24);
+      await animate(target, [
+        { transform: t(50, 0, 'rotate(0)'), opacity: 1 },
+        { transform: t(62, 30, 'rotate(100deg)'), opacity: 0 }
+      ], { duration: 700, easing: 'ease-in' });
+      const zero = text('0');
+      zero.style.left = '72%';
+      await animate(zero, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(3)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: 400, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+      await animate(skull, [
+        { transform: t(-48, -4, 'scale(1)') }, { transform: t(-48, -4, 'scale(1.1)') }, { transform: t(-48, -4, 'scale(1)') }
+      ], { duration: 500, iterations: 2 });
     },
 
     async swap() {

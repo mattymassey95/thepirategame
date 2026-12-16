@@ -135,7 +135,7 @@ const ITEMS = [
   { id: 'rob',      name: 'Rob',           desc: "Rob someone's cash",           group: 'attack'  },
   { id: 'kill',     name: 'Kill',          desc: "Someone's cash goes to 0",     group: 'attack'  },
   { id: 'gift',     name: 'Gift',          desc: 'Give someone 1000',            group: 'attack'  },
-  { id: 'ultimate', name: 'Ultimate Kill', desc: 'Everyone else goes to 0',      group: 'attack'  },
+  { id: 'ultimate', name: 'Ultimate Kill', desc: 'A kill no Shield or Mirror can stop', group: 'attack'  },
   { id: 'swap',     name: 'Swap',          desc: 'Swap cash with someone',       group: 'attack'  },
   { id: 'choose',   name: 'Choose',        desc: 'Choose the next square',       group: 'attack'  },
   { id: 'bomb',     name: 'Bomb',          desc: 'YOUR cash goes to 0',          group: 'self'    },

@@ -188,7 +188,7 @@ const Rules = (() => {
     },
     {
       title: 'Defence',
-      text: 'Keep these for later. Use one when you’re attacked.',
+      text: 'Keep these for later. Use one when attacked. (Ultimate Kill can’t be stopped!)',
       draw() {
         const P = 5200;
         // Shield blocks
